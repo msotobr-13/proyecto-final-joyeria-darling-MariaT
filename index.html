@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Darling | Joyería</title>
+  <link rel="stylesheet" href="css/estilos.css" />
+  <script src="js/storage.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <div class="barra-superior">PIEZAS PARA ACOMPAÑAR TUS MOMENTOS MÁS ESPECIALES</div>
+  <header class="encabezado">
+    <a class="marca" href="#inicio" data-vista="inicio" aria-label="Darling, inicio">DARLING<span></span></a>
+    <nav aria-label="Navegación principal">
+      <ul>
+        <li><a href="#inicio" data-vista="inicio">Inicio</a></li>
+        <li><a href="#catalogo" data-vista="catalogo">Colección</a></li>
+        <li><a href="#historial" data-vista="historial">Mis pedidos</a></li>
+        <li><a href="#clientes" data-vista="clientes">Clientes</a></li>
+        <li><a href="#admin" data-vista="admin">Administración</a></li>
+      </ul>
+    </nav>
+    <div class="acciones-header">
+      <label class="selector-cliente" for="cliente-activo">Cliente</label>
+      <select id="cliente-activo" aria-label="Seleccionar cliente"><option value="">Seleccionar cliente</option></select>
+      <button class="icono-carrito" id="ir-carrito" type="button" aria-label="Abrir carrito">Bolsa <span id="cantidad-carrito">0</span></button>
+    </div>
+  </header>
+
+  <main id="contenido-principal">
+    <section id="vista-inicio" class="vista activa">
+      <div class="hero">
+        <div class="hero-texto">
+          <p class="sobrelinea">DARLING · JOYERÍA CONTEMPORÁNEA</p>
+          <h1>El brillo de ser <em>Vos.</em></h1>
+          <p>Piezas delicadas que cuentan historias. Encuentra ese detalle que convierte lo cotidiano en algo extraordinario.</p>
+          <button class="boton boton-oscuro" type="button" data-ir-catalogo>Explorar colección <span>→</span></button>
+        </div>
+        <div class="hero-foto" role="img" aria-label="Joyas doradas sobre una superficie clara"></div>
+      </div>
+      <section class="contenedor seccion-inicio">
+        <div class="titulo-seccion"><p class="sobrelinea">UNA SELECCIÓN ESPECIAL</p><h2>Piezas destacadas</h2><p>Diseños que merecen un lugar especial.</p></div>
+        <p id="estado-inicio" class="mensaje-estado" aria-live="polite"></p>
+        <div id="destacados" class="rejilla-productos"></div>
+      </section>
+      <section class="colecciones contenedor">
+        <div class="titulo-seccion"><p class="sobrelinea">ENCUENTRA TU ESTILO</p><h2>Nuestras colecciones</h2></div>
+        <div class="rejilla-colecciones">
+          <button class="coleccion-card coleccion-uno" type="button" data-coleccion="Esencia"><span>01 / ESENCIA</span><strong>La belleza de lo simple</strong><small>Descubrir colección →</small></button>
+          <button class="coleccion-card coleccion-dos" type="button" data-coleccion="Luz"><span>02 / LUZ</span><strong>Un brillo propio</strong><small>Descubrir colección →</small></button>
+          <button class="coleccion-card coleccion-tres" type="button" data-coleccion="Eternidad"><span>03 / ETERNIDAD</span><strong>Para siempre</strong><small>Descubrir colección →</small></button>
+        </div>
+      </section>
+    </section>
+
+    <section id="vista-catalogo" class="vista contenedor">
+      <div class="encabezado-vista"><p class="sobrelinea">DARLING / COLECCIÓN</p><h1>Nuestras piezas</h1><p>Encuentra una joya que hable de ti.</p></div>
+      <div class="filtros">
+        <label for="filtro-coleccion">Colección</label>
+        <select id="filtro-coleccion"><option value="todas">Todas</option><option value="Esencia">Esencia</option><option value="Luz">Luz</option><option value="Eternidad">Eternidad</option></select>
+        <label class="check-filtro"><input id="filtro-oferta" type="checkbox" /> Solo en oferta</label>
+        <label class="check-filtro"><input id="filtro-stock" type="checkbox" /> Solo con stock</label>
+      </div>
+      <p id="estado-catalogo" class="mensaje-estado" aria-live="polite"></p>
+      <div id="lista-catalogo" class="rejilla-productos"></div>
+    </section>
+
+    <section id="vista-detalle" class="vista contenedor"></section>
+
+    <section id="vista-carrito" class="vista contenedor">
+      <div class="encabezado-vista"><p class="sobrelinea">DARLING / TU SELECCIÓN</p><h1>Tu bolsa</h1></div>
+      <div id="contenido-carrito"></div>
+    </section>
+
+    <section id="vista-historial" class="vista contenedor">
+      <div class="encabezado-vista"><p class="sobrelinea">DARLING / TUS COMPRAS</p><h1>Mis pedidos</h1><p>Un registro de tus piezas favoritas.</p></div>
+      <div id="lista-pedidos"></div>
+    </section>
+
+    <section id="vista-admin" class="vista contenedor">
+      <div class="encabezado-vista"><p class="sobrelinea">DARLING / GESTIÓN</p><h1>Administración</h1><p>Gestiona el catálogo de productos.</p></div>
+      <section class="panel-formulario">
+        <h2 id="titulo-form-producto">Agregar producto</h2>
+        <form id="form-producto" novalidate>
+          <input type="hidden" id="producto-id" />
+          <div class="campo">
+            <label for="producto-nombre">Nombre</label>
+            <input id="producto-nombre" type="text" required aria-describedby="error-producto-nombre" />
+            <p class="error-campo" id="error-producto-nombre" aria-live="polite"></p>
+          </div>
+          <div class="campo">
+            <label for="producto-precio">Precio (₡)</label>
+            <input id="producto-precio" type="number" min="1" step="1" required aria-describedby="error-producto-precio" />
+            <p class="error-campo" id="error-producto-precio" aria-live="polite"></p>
+          </div>
+          <div class="campo">
+            <label for="producto-oferta">Precio de oferta (₡)</label>
+            <input id="producto-oferta" type="number" min="0" step="1" aria-describedby="error-producto-oferta" />
+            <p class="error-campo" id="error-producto-oferta" aria-live="polite"></p>
+          </div>
+          <div class="campo">
+            <label for="producto-stock">Stock</label>
+            <input id="producto-stock" type="number" min="0" step="1" required aria-describedby="error-producto-stock" />
+            <p class="error-campo" id="error-producto-stock" aria-live="polite"></p>
+          </div>
+          <div class="campo">
+            <label for="producto-coleccion">Colección</label>
+            <select id="producto-coleccion" required aria-describedby="error-producto-coleccion">
+              <option value="">Elegir</option>
+              <option value="Esencia">Esencia</option>
+              <option value="Luz">Luz</option>
+              <option value="Eternidad">Eternidad</option>
+            </select>
+            <p class="error-campo" id="error-producto-coleccion" aria-live="polite"></p>
+          </div>
+          <div class="campo">
+            <label for="producto-imagen">Ruta de imagen (URL o ruta relativa)</label>
+            <input id="producto-imagen" type="text" required placeholder="https://... o img/pieza.jpg" aria-describedby="error-producto-imagen" />
+            <p class="error-campo" id="error-producto-imagen" aria-live="polite"></p>
+          </div>
+          <div class="campo campo-completo">
+            <label for="producto-descripcion">Descripción</label>
+            <textarea id="producto-descripcion" rows="3" required aria-describedby="error-producto-descripcion"></textarea>
+            <p class="error-campo" id="error-producto-descripcion" aria-live="polite"></p>
+          </div>
+          <div class="botones-form campo-completo">
+            <button class="boton boton-oscuro" type="submit">Guardar producto</button>
+            <button class="boton boton-claro" id="cancelar-edicion" type="button">Limpiar</button>
+          </div>
+        </form>
+        <p id="mensaje-admin" class="mensaje-estado" aria-live="polite"></p>
+      </section>
+      <section class="tabla-contenedor">
+        <h2>Todos los productos</h2>
+        <div class="tabla-scroll">
+          <table>
+            <thead>
+              <tr><th>Producto</th><th>Colección</th><th>Precio</th><th>Oferta</th><th>Stock</th><th>Acciones</th></tr>
+            </thead>
+            <tbody id="tabla-productos"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+
+    <section id="vista-clientes" class="vista contenedor">
+      <div class="encabezado-vista"><p class="sobrelinea">DARLING / PERFILES</p><h1>Clientes</h1><p>Cada cliente conserva su propia bolsa y sus pedidos.</p></div>
+      <form id="form-cliente" class="form-cliente" novalidate>
+        <div class="campo">
+          <label for="cliente-nombre">Nombre del cliente</label>
+          <input id="cliente-nombre" type="text" minlength="3" maxlength="30" required aria-describedby="error-cliente-nombre" />
+          <p class="error-campo" id="error-cliente-nombre" aria-live="polite"></p>
+        </div>
+        <button class="boton boton-oscuro" type="submit">Crear cliente</button>
+      </form>
+      <div id="lista-clientes" class="lista-clientes"></div>
+    </section>
+  </main>
+
+  <footer class="pie-pagina"><a class="marca marca-footer" href="#inicio" data-vista="inicio">DARLING<span></span></a><p>Joyas para celebrar quién sos.</p><small>© 2026 Darling Joyería. Todos los derechos reservados.</small></footer>
+  <div id="aviso" class="aviso" role="status" aria-live="polite"></div>
+</body>
+</html>
