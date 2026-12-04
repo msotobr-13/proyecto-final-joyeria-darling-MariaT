@@ -8,14 +8,14 @@
 
 Este proyecto carga el catálogo inicial mediante `fetch('data/productos.json')`, por lo que **no debe abrirse con doble clic sobre `index.html`** (el navegador bloqueará la petición por políticas de seguridad). Debe ejecutarse desde un servidor local.
 
-**Inicio
+## Inicio
 Es la pantalla principal de la página.
 - Presenta la marca Darling y su identidad visual.
 - Muestra una selección de piezas destacadas.
 - Permite conocer las diferentes colecciones: Esencia, Luz y Eternidad.
 - Desde el botón «Explorar colección» se puede acceder al catálogo de productos.
-- 
-**Colección
+  
+## Colección
 En esta sección se pueden consultar las joyas disponibles.
 - Visualizar los productos del catálogo.
 - Filtrar los productos por colección.
@@ -24,13 +24,13 @@ En esta sección se pueden consultar las joyas disponibles.
 - Mostrar únicamente productos que tengan existencias.
 Esta sección permite encontrar fácilmente una pieza según los gustos y preferencias del cliente.
 
-**Mis pedidos
+## Mis pedidos
 Permite consultar el registro de compras realizadas por el cliente seleccionado.
 - Revisar los pedidos registrados.
 - Consultar las piezas asociadas a cada compra.
 - Mantener un historial independiente para cada cliente.
   
-**Bolsa de compras
+## Bolsa de compras
 Esta sección permite gestionar los productos que el cliente desea adquirir.
 - Agregar productos desde el catálogo.
 - Consultar los artículos seleccionados.
@@ -38,7 +38,7 @@ Esta sección permite gestionar los productos que el cliente desea adquirir.
 - Modificar o eliminar productos de la bolsa.
 La bolsa corresponde al cliente que se encuentra seleccionado en la parte superior de la página.
 
-**Clientes
+## Clientes
 Permite registrar diferentes clientes dentro de la página.
 
 Para agregar uno nuevo:
